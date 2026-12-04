@@ -282,7 +282,7 @@ namespace
       // Get all GPU's work done.
       // ***WARNING***
       // To make suere GPU doesn't access any resource, invoke this BEFORE entering worker threads or right AFTER NextFrame().
-      void FlushQueue()
+      void DrainQueue()
       {
          uint64_t minFence = f_FrameIndex;
          Synchronize(minFence);
@@ -1903,7 +1903,7 @@ namespace
       // Release all pipeline resources and resize the swap chain.
       else
       {
-         fenceSync->FlushQueue();
+         fenceSync->DrainQueue();
          for (auto& resource : pipelineBuffers)
          {
             resource.Reset();
